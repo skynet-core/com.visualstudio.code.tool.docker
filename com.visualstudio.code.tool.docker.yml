@@ -10,7 +10,7 @@ build-options:
   strip: true
 finish-args:
   - --filesystem=xdg-run/docker
-  - --env=DOCKER_HOST=unix:///${XDG_RUNTIME_DIR}/docker.sock
+  - --env=DOCKER_HOST=unix://$XDG_RUNTIME_DIR/docker.sock
   - --env=DOCKER_CLI_PLUGINS_EXTRA_DIRS=/app/tools/docker/lib/docker/cli-plugins
   - --device=all
 sdk-extensions:
