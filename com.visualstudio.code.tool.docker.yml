@@ -1,0 +1,27 @@
+id: com.visualstudio.code.tool.docker
+branch: '25.08'
+build-extension: true
+sdk: org.freedesktop.Sdk//25.08
+runtime: com.visualstudio.code
+runtime-version: stable
+separate-locales: false
+build-options:
+  prefix: /app/tools/docker
+  strip: true
+
+modules:
+  - name: docker-cli
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 docker -t ${FLATPAK_DEST}/bin/
+    sources:
+      - type: archive
+        url: https://download.docker.com/linux/static/stable/x86_64/docker-29.4.2-2.tgz
+        sha256: 9ee22b707095046dfc5347ab5bbdc15c60183a0ada955777acbe1ea06c093bce
+  - name: bundle-setup
+    buildsystem: simple
+    build-commands:
+      - install -Dm644 -t $FLATPAK_DEST/share/metainfo $FLATPAK_ID.metainfo.xml
+    sources:
+      - type: file
+        path: com.visualstudio.code.tool.docker.metainfo.xml

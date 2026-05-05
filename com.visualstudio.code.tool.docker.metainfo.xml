@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="runtime">
+  <id>com.visualstudio.code.tool.docker</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <name>Docker (remote client)</name>
+  <summary>A tool for VS Code for managing OCI containers</summary>
+  <url type="homepage">https://docker.io/</url>
+  <releases>
+    <release version="29.4.2" date="2026-05-05">
+      <description></description>
+    </release>
+  </releases>
+</component>
